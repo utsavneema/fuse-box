@@ -1,0 +1,21 @@
+{
+  "name": "fuse-box",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Provably-fair 3-reel slot with an exactly-computed RTP (play money).",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "par-sheet": "npm run par-sheet -w @fuse-box/slot-math",
+    "dev:api": "npm run dev -w @fuse-box/api",
+    "dev:web": "npm run dev -w @fuse-box/web",
+    "db:setup": "npm run db:setup -w @fuse-box/api"
+  }
+}
