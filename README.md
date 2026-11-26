@@ -10,7 +10,8 @@ docker compose up        # → http://localhost:5273   (API on :4100)
 
 Demo logins: `alice / password123`, `admin / admin12345`.
 
-**Demo video:** [docs/media/demo.mp4](docs/media/demo.mp4) — a 44-second walkthrough: spins with winning paylines, the paytable, seed rotation with in-browser verification, and the exact par sheet.
+## 🎥 Project Demo
+https://github.com/user-attachments/assets/2d02d534-939d-4e9a-b3ff-149d7cd5a1ab
 
 ---
 
