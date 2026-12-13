@@ -54,22 +54,24 @@ A 200k-spin simulation test then checks that the real RNG converges on it.
 | **Concurrency** | The player's seed row is locked per spin, so parallel spins never reuse a nonce (tested with 15 concurrent spins). |
 | **Right-sized infra** | No Redis, no sockets — a spin is one request that returns the new balance. The faucet cooldown is an atomic conditional `UPDATE`, not a cache key. |
 | **Honest animation** | The reels are rendered from the real strips and decelerate onto the server's stop positions, so what you see is the actual result. |
-| **Tests** | 33 tests: exact RTP, closed-form cross-check, wild rules, RNG uniformity, verification, settlement vs the shared engine, ledger invariant, concurrency, validation, authz. |
+| **Tests** | Vitest everywhere: exact RTP, closed-form cross-check, wild rules, RNG uniformity, verification, settlement vs the shared engine, ledger invariant, concurrency, validation, authz — plus web unit tests for the reel engine, formatting, payline geometry and in-browser verification. |
+| **TypeScript** | Strict TypeScript across all three workspaces. Node 22 runs the API's `.ts` files directly (type stripping), so there is no build step; `npm run typecheck` checks everything. |
 
 ```
-apps/api/            Express 5 API — config, libs (ajv, ServiceBase, db), schemas, services, controllers, routes
-apps/web/            React 19 + Vite — Play, History (+verify), Fairness (par sheet), Wallet, Admin
+apps/api/            Express 5 API in TypeScript — config, libs (ajv, ServiceBase, db), schemas, services, controllers, routes
+apps/web/            React 19 + Vite + Tailwind CSS v4, in TypeScript — Play, History (+verify), Fairness (par sheet), Wallet, Admin
 packages/slot-math/  isomorphic model, RNG, evaluation, exact analyzer, par-sheet script (+ tests)
 docs/                design, execution plan, progress log, par sheet
 ```
 
 ## Running
 
-Everything runs in Docker on Node 22.
+Everything runs in Docker on Node 22 (22.18 or newer, for native TypeScript).
 
 ```
 docker compose up                          # postgres, deps, migrate+seed, api, web
 docker compose run --rm install npm test   # all tests (isolated fusebox_test database; stack up)
+docker compose run --rm install npm run typecheck   # TypeScript check of every workspace
 docker compose down -v                     # stop and wipe data
 ```
 

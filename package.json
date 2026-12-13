@@ -9,13 +9,18 @@
     "apps/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "par-sheet": "npm run par-sheet -w @fuse-box/slot-math",
     "dev:api": "npm run dev -w @fuse-box/api",
     "dev:web": "npm run dev -w @fuse-box/web",
     "db:setup": "npm run db:setup -w @fuse-box/api"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^7.0.2"
   }
 }

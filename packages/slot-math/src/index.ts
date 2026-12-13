@@ -1,0 +1,8 @@
+export { sha256Hex, hmacSha256Hex, randomHex, unitFromHex } from './hash.ts'
+export { payoutFor } from './payout.ts'
+export { MODEL, MODEL_VERSION, SYMBOLS, PAYTABLE, PAYLINES, REELS, ROWS, WILD } from './model.ts'
+export type { Model, Payline, Paytable, Reel, SlotSymbol, SymbolId } from './model.ts'
+export { spinStops, gridFromStops, evaluateLine, evaluateGrid, spin, verifySpin } from './engine.ts'
+export type { Grid, GridEvaluation, LineWin, SpinRecord, SpinResult, SpinVerification, Win } from './engine.ts'
+export { analyzeModel } from './analyze.ts'
+export type { ModelAnalysis, OutcomeBucket, SymbolStats } from './analyze.ts'

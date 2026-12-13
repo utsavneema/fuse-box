@@ -5,11 +5,12 @@
   "description": "Isomorphic slot maths: reel strips, paylines, evaluation, exact RTP analysis, provably-fair stops.",
   "type": "module",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "test": "vitest run",
-    "par-sheet": "node scripts/par-sheet.js"
+    "typecheck": "tsc -p tsconfig.json",
+    "par-sheet": "node scripts/par-sheet.ts"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0"

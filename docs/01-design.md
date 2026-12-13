@@ -30,8 +30,9 @@ Browser (React + Vite)  ──REST /api/v1──▶  api (Express 5)  ──SQL�
 No Redis and no sockets: a spin is a single synchronous request, and its response carries the new
 balance. Keeping infrastructure to what the game needs is deliberate.
 
-Stack: Node 22 (ESM), Express 5, `pg` with hand-written SQL migrations, Ajv 8, JWT + bcrypt, pino,
-Vitest + Supertest. Web: React 19, Vite, react-router, plain CSS, inline SVG symbols.
+Stack: TypeScript everywhere (strict). Node 22 (ESM, runs the `.ts` sources directly), Express 5, `pg` with
+hand-written SQL migrations, Ajv 8, JWT + bcrypt, pino, Vitest + Supertest. Web: React 19, Vite, react-router,
+Tailwind CSS v4, inline SVG symbols, Vitest unit tests.
 
 ## 3. Math model `fusebox-v1` (`packages/slot-math`)
 
